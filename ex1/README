@@ -1,0 +1,21 @@
+Name: Shahd Abidat, Jana Qawasmi
+ID: 214092538,213695133
+
+Exercise Description
+
+This exercise implements a simple cryptocurrency-like payment system using a central trusted bank.
+The system uses:
+
+Wallets (with public/private key pairs)
+
+Transactions (transfer a single coin from one address to another)
+
+Blocks (each containing approved transactions)
+
+A Blockchain (each block linked with a hash)
+
+UTxO model (unspent outputs represent coins the wallet owns)
+
+I implemented all required classes (Bank, Wallet, Transaction, Block, utils) according to the given skeleton and tests.
+The bank validates transactions, prevents double-spending, and builds the blockchain day by day.
+Wallets can create transactions, update their balance from the blockchain, and manage unspent coins.

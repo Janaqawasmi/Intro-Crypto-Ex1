@@ -1,5 +1,6 @@
 from .utils import PublicKey, TxID, Signature
 from typing import Optional
+import hashlib
 
 
 class Transaction:
@@ -16,10 +17,16 @@ class Transaction:
 
     def get_txid(self) -> TxID:
         """Returns the identifier of this transaction. This is the SHA256 of the transaction contents."""
-        raise NotImplementedError()
+        # output || (input or b"") || signature
+        data = bytes(self.output)
+        if self.input is not None:
+            data += bytes(self.input)
+        data += bytes(self.signature)
+        return TxID(hashlib.sha256(data).digest())
 
     def __eq__(self, other: object) -> bool:
         """Two transactions are equal if they have the same output, input and signature"""
         if not isinstance(other, Transaction):
             return False
         return self.output == other.output and self.input == other.input and self.signature == other.signature
+ 
